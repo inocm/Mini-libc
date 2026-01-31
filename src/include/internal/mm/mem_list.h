@@ -10,11 +10,12 @@ extern "C" {
 #include <internal/types.h>
 
 struct mem_list {
-	void *start;
 	size_t len;
 	struct mem_list *prev;
 	struct mem_list *next;
+	void *start;
 };
+
 
 extern struct mem_list mem_list_head;
 

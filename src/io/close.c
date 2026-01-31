@@ -5,8 +5,17 @@
 #include <stdarg.h>
 #include <errno.h>
 
-int close(int fd)
-{
-	/* TODO: Implement close(). */
-	return -1;
+#ifndef SYS_close
+#define SYS_close 3
+#endif
+
+int close(int fd) {
+    int result = syscall(SYS_close, fd);
+
+    if (result == -1) {
+        errno = -result;
+    }
+
+    return result;
 }
+

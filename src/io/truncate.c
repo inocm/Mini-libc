@@ -4,8 +4,19 @@
 #include <internal/syscall.h>
 #include <errno.h>
 
-int truncate(const char *path, off_t length)
-{
-	/* TODO: Implement truncate(). */
-	return -1;
+
+int truncate(const char *path, off_t length) {
+    if (path == NULL || length < 0) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    int result = syscall(__NR_truncate, path, length);
+
+    if (result <= -1) {
+		errno = -result;
+        return -1;
+    }
+
+    return result;
 }

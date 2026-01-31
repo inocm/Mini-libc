@@ -11,8 +11,8 @@ SRCS = syscall.c \
        mm/malloc.c mm/mmap.c mm/mem_list.c \
        string/string.c \
        stat/fstatat.c stat/fstat.c stat/stat.c \
-       io/open.c io/close.c io/read_write.c \
-       io/lseek.c io/truncate.c io/ftruncate.c \
+       io/open.c io/close.c io/read_write.c io/puts.c io/nanosleep.c\
+       io/lseek.c io/truncate.c io/ftruncate.c io/sleep.c \
        errno.c \
        crt/__libc_start_main.c
 

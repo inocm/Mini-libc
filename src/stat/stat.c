@@ -5,8 +5,14 @@
 #include <fcntl.h>
 #include <errno.h>
 
-int stat(const char *restrict path, struct stat *restrict buf)
-{
-	/* TODO: Implement stat(). */
-	return -1;
+int stat(const char *restrict path, struct stat *restrict buf) {
+    int result = syscall(__NR_stat, path, buf);
+
+    if (result <= -1) {
+        errno = -result;
+        return -1;
+    }
+
+    return result;
+    return -1;
 }
